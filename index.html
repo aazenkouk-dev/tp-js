@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercices DOM JavaScript</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: white;
+    }
+
+    section {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .style-ajoute {
+      color: white;
+      background-color: purple;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .item-colorie {
+      color: white;
+      background-color: orange;
+      padding: 5px;
+      margin: 5px;
+    }
+
+    .couleur-box {
+      width: 50px;
+      height: 50px;
+      display: inline-block;
+      margin: 5px;
+      cursor: pointer;
+      border: 2px solid black;
+    }
+
+    .active {
+      border: 4px solid yellow;
+    }
+
+    .positif {
+      color: green;
+      font-weight: bold;
+    }
+
+    .negatif {
+      color: red;
+      font-weight: bold;
+    }
+
+    .zero {
+      color: black;
+      font-weight: bold;
+    }
+
+    .contenu {
+      display: none;
+      padding: 10px;
+      border: 1px solid gray;
+      margin-top: 10px;
+    }
+
+    .active-content {
+      display: block;
+    }
+
+    .active-tab {
+      background-color: black;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Exercices DOM JavaScript</h1>
+
+  <!-- Exercice 1 -->
+  <section>
+    <h2>Exercice 1 : Changer le texte d'un élément</h2>
+    <p id="texte1">Texte original</p>
+    <button onclick="changerTexte()">Changer le texte</button>
+  </section>
+
+  <!-- Exercice 2 -->
+  <section>
+    <h2>Exercice 2 : Changer la couleur d'un élément</h2>
+    <h3 id="titreCouleur">Je suis un titre</h3>
+
+    <button onclick="changerCouleur('red')">Rouge</button>
+    <button onclick="changerCouleur('green')">Vert</button>
+    <button onclick="changerCouleur('blue')">Bleu</button>
+  </section>
+
+  <!-- Exercice 3 -->
+  <section>
+    <h2>Exercice 3 : Ajouter du HTML</h2>
+
+    <div id="zoneHTML"></div>
+
+    <button onclick="ajouterHTML()">Ajouter du contenu</button>
+    <button onclick="effacerHTML()">Effacer</button>
+  </section>
+
+  <!-- Exercice 4 -->
+  <section>
+    <h2>Exercice 4 : Ajouter et enlever des classes</h2>
+
+    <p id="paragrapheClasse">Je suis un paragraphe normal</p>
+
+    <button onclick="ajouterStyle()">Ajouter style</button>
+    <button onclick="enleverStyle()">Enlever style</button>
+    <button onclick="basculerStyle()">Basculer style</button>
+  </section>
+
+  <!-- Exercice 5 -->
+  <section>
+    <h2>Exercice 5 : Modifier plusieurs éléments</h2>
+
+    <p class="item">Item 1</p>
+    <p class="item">Item 2</p>
+    <p class="item">Item 3</p>
+    <p class="item">Item 4</p>
+
+    <button onclick="colorierTous()">Colorier tous</button>
+    <button onclick="numeroter()">Numéroter</button>
+  </section>
+
+  <!-- Exercice 6 -->
+  <section>
+    <h2>Exercice 6 : Créer un sélecteur de couleur</h2>
+
+    <div class="couleur-box" style="background-color: red;" onclick="changerFond('red', this)"></div>
+    <div class="couleur-box" style="background-color: green;" onclick="changerFond('green', this)"></div>
+    <div class="couleur-box" style="background-color: blue;" onclick="changerFond('blue', this)"></div>
+    <div class="couleur-box" style="background-color: yellow;" onclick="changerFond('yellow', this)"></div>
+
+    <br>
+
+    <button onclick="reinitialiserFond()">Réinitialiser</button>
+  </section>
+
+  <!-- Exercice 7 -->
+  <section>
+    <h2>Exercice 7 : Formulaire dynamique</h2>
+
+    <label for="nomInput">Votre nom</label><br>
+    <input type="text" id="nomInput" placeholder="Écrire votre nom" oninput="afficherNom()">
+
+    <br><br>
+
+    <label for="couleurInput">Choisir une couleur</label><br>
+    <input type="color" id="couleurInput" oninput="changerCouleurNom()">
+
+    <p id="resultatNom">Votre nom apparaîtra ici</p>
+  </section>
+
+  <!-- Exercice 8 -->
+  <section>
+    <h2>Exercice 8 : Liste TODO</h2>
+
+    <input type="text" id="todoInput" placeholder="Nouvelle tâche">
+
+    <button onclick="ajouterTache()">Ajouter</button>
+    <button onclick="effacerTaches()">Tout effacer</button>
+
+    <ul id="listeTodo"></ul>
+  </section>
+
+  <!-- Exercice 9 -->
+  <section>
+    <h2>Exercice 9 : Compteur avec conditions</h2>
+
+    <h2 id="compteur" class="zero">0</h2>
+
+    <button onclick="incrementer()">+1</button>
+    <button onclick="decrementer()">-1</button>
+    <button onclick="resetCompteur()">Reset</button>
+
+    <p>Rouge si négatif, vert si positif, noir si zéro</p>
+  </section>
+
+  <!-- Exercice 10 -->
+  <section>
+    <h2>Exercice 10 : Afficher/Masquer des éléments</h2>
+
+    <button class="tab active-tab" onclick="afficherOnglet(1, this)">Onglet 1</button>
+    <button class="tab" onclick="afficherOnglet(2, this)">Onglet 2</button>
+    <button class="tab" onclick="afficherOnglet(3, this)">Onglet 3</button>
+
+    <div id="onglet1" class="contenu active-content">
+      <h3>Contenu de l'onglet 1</h3>
+      <p>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div id="onglet2" class="contenu">
+      <h3>Contenu de l'onglet 2</h3>
+      <p>Voici le contenu de l'onglet 2.</p>
+    </div>
+
+    <div id="onglet3" class="contenu">
+      <h3>Contenu de l'onglet 3</h3>
+      <p>Voici le contenu de l'onglet 3.</p>
+    </div>
+  </section>
+
+
+  <script>
+    // Exercice 1
+    function changerTexte() {
+      let paragraphe = document.querySelector("#texte1");
+      paragraphe.innerText = "Le texte a été changé avec JavaScript";
+    }
+
+    // Exercice 2
+    function changerCouleur(couleur) {
+      let titre = document.querySelector("#titreCouleur");
+      titre.style.color = couleur;
+    }
+
+    // Exercice 3
+    function ajouterHTML() {
+      let div = document.querySelector("#zoneHTML");
+      div.innerHTML = "<h3>Nouveau contenu HTML</h3><p>Ce paragraphe a été ajouté avec innerHTML.</p>";
+    }
+
+    function effacerHTML() {
+      let div = document.querySelector("#zoneHTML");
+      div.innerHTML = "";
+    }
+
+    // Exercice 4
+    function ajouterStyle() {
+      let paragraphe = document.querySelector("#paragrapheClasse");
+      paragraphe.classList.add("style-ajoute");
+    }
+
+    function enleverStyle() {
+      let paragraphe = document.querySelector("#paragrapheClasse");
+      paragraphe.classList.remove("style-ajoute");
+    }
+
+    function basculerStyle() {
+      let paragraphe = document.querySelector("#paragrapheClasse");
+
+      if (paragraphe.classList.contains("style-ajoute")) {
+        paragraphe.classList.remove("style-ajoute");
+      } else {
+        paragraphe.classList.add("style-ajoute");
+      }
+    }
+
+    // Exercice 5
+    function colorierTous() {
+      let items = document.querySelectorAll(".item");
+
+      for (let i = 0; i < items.length; i++) {
+        items[i].classList.add("item-colorie");
+      }
+    }
+
+    function numeroter() {
+      let items = document.querySelectorAll(".item");
+
+      for (let i = 0; i < items.length; i++) {
+        items[i].innerText = "Élément numéro " + (i + 1);
+      }
+    }
+
+    // Exercice 6
+    function changerFond(couleur, element) {
+      document.body.style.backgroundColor = couleur;
+
+      let boxes = document.querySelectorAll(".couleur-box");
+
+      for (let i = 0; i < boxes.length; i++) {
+        boxes[i].classList.remove("active");
+      }
+
+      element.classList.add("active");
+    }
+
+    function reinitialiserFond() {
+      document.body.style.backgroundColor = "white";
+
+      let boxes = document.querySelectorAll(".couleur-box");
+
+      for (let i = 0; i < boxes.length; i++) {
+        boxes[i].classList.remove("active");
+      }
+    }
+
+    // Exercice 7
+    function afficherNom() {
+      let input = document.querySelector("#nomInput");
+      let resultat = document.querySelector("#resultatNom");
+
+      if (input.value === "") {
+        resultat.innerText = "Votre nom apparaîtra ici";
+      } else {
+        resultat.innerText = input.value;
+      }
+    }
+
+    function changerCouleurNom() {
+      let couleur = document.querySelector("#couleurInput").value;
+      let resultat = document.querySelector("#resultatNom");
+
+      resultat.style.color = couleur;
+    }
+
+    // Exercice 8
+    function ajouterTache() {
+      let input = document.querySelector("#todoInput");
+      let liste = document.querySelector("#listeTodo");
+
+      if (input.value !== "") {
+        liste.innerHTML += "<li>" + input.value + "</li>";
+        input.value = "";
+      }
+    }
+
+    function effacerTaches() {
+      let liste = document.querySelector("#listeTodo");
+      liste.innerHTML = "";
+    }
+
+    // Exercice 9
+    let valeur = 0;
+
+    function mettreAJourCompteur() {
+      let compteur = document.querySelector("#compteur");
+
+      compteur.innerText = valeur;
+
+      compteur.classList.remove("positif");
+      compteur.classList.remove("negatif");
+      compteur.classList.remove("zero");
+
+      if (valeur > 0) {
+        compteur.classList.add("positif");
+      } else if (valeur < 0) {
+        compteur.classList.add("negatif");
+      } else {
+        compteur.classList.add("zero");
+      }
+    }
+
+    function incrementer() {
+      valeur++;
+      mettreAJourCompteur();
+    }
+
+    function decrementer() {
+      valeur--;
+      mettreAJourCompteur();
+    }
+
+    function resetCompteur() {
+      valeur = 0;
+      mettreAJourCompteur();
+    }
+
+    // Exercice 10
+    function afficherOnglet(numero, bouton) {
+      let contenus = document.querySelectorAll(".contenu");
+      let tabs = document.querySelectorAll(".tab");
+
+      for (let i = 0; i < contenus.length; i++) {
+        contenus[i].classList.remove("active-content");
+      }
+
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active-tab");
+      }
+
+      let contenuChoisi = document.querySelector("#onglet" + numero);
+      contenuChoisi.classList.add("active-content");
+
+      bouton.classList.add("active-tab");
+    }
+  </script>
+
+</body>
+</html>
